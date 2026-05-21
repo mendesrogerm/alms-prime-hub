@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 
 # ==========================================
@@ -17,9 +18,15 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# CABEÇALHO ALMS PRIME
+# CABEÇALHO ALMS PRIME (COM LOGO SE EXISTIR)
 # ==========================================
-st.markdown("<div class='hub-title'>ALMS Prime</div>", unsafe_allow_html=True)
+if os.path.exists("logo.jpg"):
+    col_l1, col_l2, col_l3 = st.columns([1, 2, 1])
+    with col_l2:
+        st.image("logo.jpg", use_container_width=True)
+else:
+    st.markdown("<div class='hub-title'>ALMS Prime</div>", unsafe_allow_html=True)
+
 st.markdown("<div class='hub-subtitle'>Hub Central de Aplicações</div>", unsafe_allow_html=True)
 st.divider()
 
@@ -34,7 +41,6 @@ with col1:
         st.markdown("## 📈 Portal Cripto")
         st.write("Gestão de carteira, análise de ciclos, simulador de cenários e inteligência de mercado em tempo real.")
         st.write("<br>", unsafe_allow_html=True)
-        # Cole o link do portal cripto aqui embaixo substituindo o LINK_AQUI
         st.link_button("Acessar Portal Cripto", "https://alms-prime-app-dfzulxrffhbjr47qxcuoc5.streamlit.app", type="primary", use_container_width=True)
 
 # --- APP 2: SCOUT DE VÔLEI (EM BREVE) ---
@@ -43,12 +49,11 @@ with col2:
         st.markdown("## 🏐 Scout de Vôlei")
         st.write("Sistema avançado de estatísticas, mapeamento de quadra e análise de desempenho de atletas.")
         st.write("<br>", unsafe_allow_html=True)
-        # Deixamos desabilitado até o sistema estar pronto!
         st.link_button("Em Desenvolvimento 🚧", "https://#", type="secondary", disabled=True, use_container_width=True)
 
 st.write("<br><br>", unsafe_allow_html=True)
 
-# --- APP 3: ALMS ENTERTAINMENT (EXEMPLO FUTURO) ---
+# --- APP 3: ALMS ENTERTAINMENT ---
 col3, col4 = st.columns(2)
 with col3:
     with st.container(border=True):
